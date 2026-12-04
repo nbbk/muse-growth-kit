@@ -1,53 +1,53 @@
-# Build panel UI to the user's conventions
+# 按用户的约定做面板 UI
 
 > 领域技能示例：这是一份“领域技能”的样子——把某个具体领域里反复用的约定写成一份 playbook。照这个格式，写自己的领域技能：先写默认做法（不用问就照着做），再写破坏性动作的确认、成功与失败的收尾、以及“照用户指的现成页面抄排布”这类硬规矩。
 
-## Apply the defaults before you ask
+## 先按默认做法做，不用问
 
-- Put add, edit, template, detail, and confirm flows in their own modal, never below the page.
+- 新增、编辑、模板、详情、确认这几类流程都放在各自的弹窗里，不要放在页面下方。
 
-- Show every field in the edit modal, with the same fields and hints as the add form.
+- 编辑弹窗里要显示全部字段，字段和提示与新增表单一致。
 
-- Use a real select element for choices such as SNI and fingerprint, with a custom entry option, never a datalist.
+- SNI、指纹这类选择项用真正的 select 元素，并带一个自定义输入选项，不要用 datalist。
 
-- Label each field with its exact name, such as inbound tag or name, and drop labels that rank protocols as primary or backup when all protocols are equal.
+- 每个字段用它的准确名字做标签，比如入站 tag 或名称；各协议都平等时，删掉把协议分成主用或备用的标签。
 
-- Keep list pages dense with small square cards or rows, never one item per viewport, and add search, per page choices, previous and next controls, and jump to page.
+- 列表页保持紧凑，用小方卡片或行来排，不要一屏只放一项；加上搜索、每页条数、上一页/下一页、跳页。
 
-- Give every field an info icon that opens a hint with what to fill, whether it is required or optional, and a suggestion, and make the hint change with the chosen protocol.
+- 每个字段配一个信息图标，点开提示：填什么、必填还是选填、建议填什么；提示要随所选协议变化。
 
-- Make each hint match the form validation, so a field the hint calls required blocks an empty submit and a field that accepts empty input says optional in its hint.
+- 提示要和表单校验一致：提示里写必填的字段，空着提交就要拦住；接受空输入的字段，提示里要写选填。
 
-- List only configured options plus manual entry in provider dropdowns, and tell the user where to configure a missing credential.
+- 供应商下拉框里只列已配置好的选项加手动输入，缺了哪个凭证要告诉用户去哪里配置。
 
-## Confirm before destructive actions
+## 破坏性动作先确认
 
-- Ask for a second confirmation before regenerate token, delete, or any action the user cannot undo, in the same style as the delete confirmation.
+- 重新生成令牌、删除、以及其他用户无法撤销的动作，提交前要二次确认，样式与删除确认一致。
 
-- State in the confirmation what changes and what stays unaffected, so the user can judge the risk before confirming.
+- 确认框里写清改了什么、什么不受影响，让用户确认前能判断风险。
 
-## Close on success and stay on failure
+## 成功就关，失败就留
 
-- Close the modal after a successful submit and return to the list, so the user sees the new or changed item at once.
+- 提交成功后关掉弹窗、回到列表，让用户立刻看到新增或改过的那一项。
 
-- Keep the modal open after a failed submit, with the filled form and the error preserved, so the user fixes the error without refilling the form.
+- 提交失败后弹窗保持打开，填好的表单和报错都保留，让用户改错，不用重填。
 
-## Copy the layout the user points to
+## 照用户指的现成页面抄排布
 
-- Copy the arrangement of the existing page the user points to, such as the subscription page, instead of inventing a new layout or asking how to arrange it.
+- 照用户指的现有页面排布抄，比如订阅页，不要自己发明新排布，也不要问怎么排。
 
-- Apply a correction to every field, box, or page it covers, because the user means all of them when they say every box or all positions.
+- 一处更正要落到它覆盖的每一个字段、卡片或页面，因为用户说“每个框”“所有位置”时指的就是全部。
 
-- Apply the same modal, select, hint, confirm, and density rules to each new page and form without waiting for a screenshot correction.
+- 每个新页面和表单都直接套用同一套弹窗、选择框、提示、确认、密度规则，不用等截图纠正再补。
 
-## Available connectors
+## 可用的连接器
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- 用 `muse.connector_search` 找其他连接器，用 `muse.skill_search` 找相关技能。
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- 这里没有合适的，就去网上找一个有人维护的 API 或 MCP 服务器，按《自定义连接器搭建》技能接进来，或者自己搭一个自定义连接器。
 
-## Alternatives for better results
+## 想做得更好，可以这样
 
-- Ask the user for a screenshot reference when a layout choice is genuinely ambiguous, and copy that reference exactly once they give it.
+- 排布确实拿不准时，向用户要一张截图做参照，拿到后照着原样抄。
 
-- Ship one page at a time when a change is risky, so a real machine check covers the whole change instead of part of it.
+- 改动有风险时一次只发一个页面，让真机检查能覆盖整个改动、而不是只覆盖一部分。

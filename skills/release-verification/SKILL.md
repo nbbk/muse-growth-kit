@@ -1,49 +1,49 @@
-# Verify a pushed release before you call it verified
+# 在说“已验证”之前，先验证已推的发版
 
-## Separate the claim from the check
+## 把宣称和验证分开
 
-- Treat a commit SHA on main as proof that code was pushed, never as proof that it works.
+- main 上的 commit SHA 只能证明代码推上去了，不能证明它能用。
 
-- Name the verification rung you reached before you announce a version, such as code pushed, local build passed, fresh install run, or the exact user flow exercised on a real machine.
+- 宣布一个版本之前，先说清自己走到了哪一级验证台阶：代码已推、本地构建通过、全新安装跑过、真机上把用户报的那条流程亲手走过。
 
-- Run the fresh install or the exact reported flow on a real or clean machine whenever the change touches install, login, update, routing, or generated config.
+- 凡是动了安装、登录、更新、路由、生成配置的改动，都要在真实或干净的机器上跑一遍全新安装或用户报的那条流程。
 
-- Wait for CDN propagation before you recheck a just pushed version, and say how long you waited when you report the result.
+- 刚推上去的版本要等传播完成再复查，汇报结果时写明等了多久。
 
-- Stop and recheck the code first when the user reports a blank page or a broken flow after an update, and do not blame the browser cache until you have ruled out the change itself.
+- 用户报更新后出现空白页或流程断了，先停下来复查代码本身，排除改动自己的问题之前，不要怪浏览器缓存。
 
-## Check the docs against the code before you push
+## 推之前先把文档和代码对一遍
 
-- Read every user facing claim in the docs and the panel copy, then compare each claim with the code that implements it.
+- 把文档和面板文案里每一句面向用户的宣称都读一遍，再逐条对照实现它的代码。
 
-- Fix a claim the code does not support, such as a recycle bin promise for a delete that is immediate, a step count that does not match the installer, or a field marked required that has a working default.
+- 代码不支持的宣称要改掉，比如：删除是立即生效、却承诺了回收站；步骤数和安装器对不上；有可用默认值的字段却标了必填。
 
-- Check every generated config against the service it targets, such as a worker fetch origin that must be a domain name rather than an IP address, and a backend URL that must match whether the backend speaks plain HTTP or HTTPS.
+- 每一条生成的配置都要对照它要发往的服务检查，比如：Worker 拉取的源站地址必须是域名、不能是 IP；后端地址必须和后端实际走的是明文 HTTP 还是 HTTPS 对得上。
 
-- Check the default path first, and confirm that leaving an optional field empty still works before you document a domain or a setting as required.
+- 先走默认路径：把一个域名或设置写成必填之前，先确认选填项留空也能用。
 
-- Reread the docs after each fix in the same release, because a fix that changes behavior can leave a second claim false.
+- 同一个版本里每修一处都要把文档重读一遍，因为改行为的修复可能让另一句宣称也变假。
 
-## Report what you verified and what you did not
+## 验了什么、没验什么，都写出来
 
-- State the version, the main SHA, the rung you reached, and the checks you did not run, in the same message where you announce the release.
+- 宣布发版的同一条消息里写清：版本、主分支提交号、走到的验证台阶、没跑的检查。
 
-- Give the user the exact command to run, the place to click, and the result that counts as good, so a real machine check can be done in one pass.
+- 给用户一条能在真机上一遍跑完的验证方法：跑哪条命令、点哪里、看到什么算好。
 
-- Say plainly when a number is shared rather than per item, such as traffic counted per landing instead of per node, and label it as shared instead of inventing a per item figure.
+- 一个数字是共用的、不是按项分的，要直说，比如流量是按落地统算的、不是按节点分的，标成共用，不要编一个按项分的数字出来。
 
-- Keep the release note short, and put the unverified items and the next check at the end where the user can see them.
+- 发版说明写短一点，没验过的项和下一次检查放在末尾，让用户一眼看到。
 
-## Available connectors
+## 可用的连接器
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- 用 `muse.connector_search` 找其他连接器，用 `muse.skill_search` 找相关技能。
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- 这里没有合适的，就去网上找一个有人维护的 API 或 MCP 服务器，按《自定义连接器搭建》技能接进来，或者自己搭一个自定义连接器。
 
-## Alternatives for better results
+## 想做得更好，可以这样
 
-- Ship a smaller release when the change is risky, so a real machine check covers the whole change instead of part of it.
+- 改动有风险时发小一点的版，让真机检查能覆盖整个改动、而不是只覆盖一部分。
 
-- Ask the user to run the one real machine check you cannot run, and wait for that result before you call the release verified.
+- 有哪项真机检查是你跑不了的，请用户跑那一项，等结果回来再说发版已验证。
 
-- Keep a short list of checks that failed before, such as login error mapping, update cache, static file routing, and generated config origins, and run that list on every release that touches one of them.
+- 留一张以前失败过的检查清单，比如登录错误映射、更新缓存、静态文件路由、生成配置的源站地址，凡是碰到其中一项的发版都把这张清单跑一遍。
